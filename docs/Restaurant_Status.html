@@ -1,0 +1,174 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ресторан · Статуси</title><style>:root {
+    color-scheme: light;
+    --ink: #20251f;
+    --muted: #555f54;
+    --accent: #244a38;
+    --line: #dfe4dc;
+    --paper: #fbfaf7;
+    --danger: #922e28;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid #507863;
+    outline-offset: 2px;
+}
+.site-header { background: #fff; border-bottom: 1px solid var(--line); }
+.brand, .site-header nav, main { width: min(1120px, calc(100% - 56px)); margin-inline: auto; }
+.brand { display: flex; align-items: baseline; gap: 16px; padding: 23px 0 16px; }
+.brand a { font: bold 30px Georgia, serif; text-decoration: none; }
+.brand span, .page-heading p, .hint { color: var(--muted); }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.site-header nav a { padding: 10px 0; border-bottom: 3px solid transparent; font-size: .88rem; text-decoration: none; }
+.site-header nav a[aria-current] { border-color: var(--accent); font-weight: 700; }
+main { padding-block: 32px 56px; }
+h1 { margin: 0 0 9px; font: bold clamp(1.9rem, 4vw, 2.55rem) Georgia, serif; }
+.page-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 21px; }
+.page-heading p { margin: 0; }
+.back { display: inline-block; margin-bottom: 12px; }
+.panel { background: white; border: 1px solid var(--line); border-radius: 12px; }
+.table-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding: 16px 21px; }
+.search, .pagination, .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.table-scroll { overflow: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 12px 20px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+thead { background: #eef2ed; color: #324938; }
+tbody tr:hover { background: #f7f9f6; }
+.empty { color: var(--muted); }
+.actions { white-space: nowrap; }
+.actions a + a { margin-left: 14px; }
+.danger-link, .field-error { color: var(--danger); }
+.pagination { justify-content: flex-end; padding: 14px 20px; border-top: 1px solid var(--line); }
+.button {
+    display: inline-block;
+    cursor: pointer;
+    font: inherit;
+    font-size: .91rem;
+    font-weight: 650;
+    color: var(--accent);
+    background: #fff;
+    border: 1px solid #aebcb0;
+    border-radius: 7px;
+    padding: 8px 13px;
+    text-decoration: none;
+}
+.button:hover { background: #eef2ed; }
+.primary { color: white; background: var(--accent); border-color: var(--accent); }
+.primary:hover { background: #32654e; }
+.danger { color: white; background: var(--danger); border-color: var(--danger); }
+.danger:hover { background: #76221e; }
+.card { max-width: 700px; padding: 22px 24px; margin-top: 17px; }
+.card > p:first-of-type { margin-top: 0; }
+.field { display: grid; gap: 5px; margin-bottom: 15px; }
+.field label { font-weight: 650; }
+input:not([type="hidden"]), select {
+    width: 100%;
+    min-height: 38px;
+    border: 1px solid #9eac9f;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font: inherit;
+    color: var(--ink);
+    background: white;
+}
+.search input { width: min(278px, 80vw); }
+[aria-invalid="true"] { border-color: var(--danger) !important; }
+.hint, .field-error { font-size: .9rem; }
+.notice { padding: 11px 14px; border-radius: 7px; }
+.notice.error { color: #81281f; background: #f9e8e5; }
+.notice.success { color: #214d36; background: #e8f2e8; }
+@media (max-width: 650px) {
+    .brand, .site-header nav, main { width: calc(100% - 26px); }
+    main { padding-top: 22px; }
+    .table-toolbar, th, td { padding-inline: 11px; }
+    .card { padding: 15px; }
+}
+
+/* Статуси замовлень */
+[data-state=new], #order_status option[value=new], #order_status:has(option[value=new]:checked) {
+    --tone:#174d97; --tint:#e5f0ff; --dot:#2266ca;
+}
+[data-state=preparing], #order_status option[value=preparing], #order_status:has(option[value=preparing]:checked) {
+    --tone:#883800; --tint:#ffead2; --dot:#db6400;
+}
+[data-state=completed], #order_status option[value=completed], #order_status:has(option[value=completed]:checked) {
+    --tone:#105f3e; --tint:#dcf6e7; --dot:#158453;
+}
+[data-state=cancelled], #order_status option[value=cancelled], #order_status:has(option[value=cancelled]:checked) {
+    --tone:#98202c; --tint:#ffdce0; --dot:#c82f42;
+}
+.badge, #order_status, #order_status option {
+    color:var(--tone,#273837); background-color:var(--tint,#fff); font-weight:600;
+}
+.badge {
+    display:inline-flex; align-items:center; gap:8px; padding:5px 12px;
+    border-radius:20px; font-size:.9rem; white-space:nowrap;
+}
+.badge::before {content:""; width:8px; height:8px; border-radius:50%; background:var(--dot);}
+tbody .cancelled-row {background:#fff0f1;}
+tbody .cancelled-row:hover {background:#ffe6e9;}
+.cancelled-row th {box-shadow:inset 4px 0 #c82f42;}
+#order_status {border-left:5px solid var(--dot,#aaa);}
+#order_status option[value=""] {--tone:#495554; --tint:white;}
+@supports (appearance:base-select) {
+    #order_status, #order_status::picker(select) {appearance:base-select;}
+    #order_status::picker(select) {border:1px solid #cbd8d1; border-radius:10px; padding:5px;}
+    #order_status option {padding:9px 12px; border-radius:6px; margin:3px;}
+    #order_status option:is(:hover,:focus-visible) {outline:2px solid currentColor; outline-offset:-2px;}
+}
+
+#order_status{max-width:260px}</style><main><h1>Замовлення</h1><p>Змініть статус замовлення № 16, щоб побачити колір позначки та рядка. Це демонстраційні дані. Зміни не зберігаються.</p>
+<section class="panel"><div class="table-toolbar"><label for="order_status">Статус замовлення № 16</label><select id="order_status" name="order_status" >
+                            
+                                                            <option value="new" >Нове</option>
+                                                            <option value="preparing" selected>Готується</option>
+                                                            <option value="completed" >Виконано</option>
+                                                            <option value="cancelled" >Скасовано</option>
+                                                    </select></div><div class="table-scroll"><table>
+                    <thead><tr>
+                        <th scope="col">№</th>
+                                                    <th scope="col">Клієнт</th>
+                                                    <th scope="col">Статус</th>
+                                                
+                    </tr></thead>
+                    <tbody>
+                                                                                        <tr>
+                            <th scope="row">16</th>
+                                                                                                <td>Олена Коваль</td>
+                                                                                                                                <td><span class="badge" data-state="preparing">Готується</span></td>
+                                                                                        
+                        </tr>
+                                                                    <tr>
+                            <th scope="row">15</th>
+                                                                                                <td>Марія Мельник</td>
+                                                                                                                                <td><span class="badge" data-state="new">Нове</span></td>
+                                                                                        
+                        </tr>
+                                                                    <tr>
+                            <th scope="row">14</th>
+                                                                                                <td>Ірина Бондар</td>
+                                                                                                                                <td><span class="badge" data-state="completed">Виконано</span></td>
+                                                                                        
+                        </tr>
+                                                                    <tr class="cancelled-row">
+                            <th scope="row">13</th>
+                                                                                                <td>Олена Коваль</td>
+                                                                                                                                <td><span class="badge" data-state="cancelled">Скасовано</span></td>
+                                                                                        
+                        </tr>
+                                                                    <tr>
+                            <th scope="row">12</th>
+                                                                                                <td>Віктор Дорошенко</td>
+                                                                                                                                <td><span class="badge" data-state="new">Нове</span></td>
+                                                                                        
+                        </tr>
+                                        </tbody>
+                </table></div></section></main><script>
+const field=document.querySelector('#order_status'),badge=document.querySelector('.badge');
+field.onchange=()=>{badge.dataset.state=field.value;badge.textContent=field.selectedOptions[0].textContent;badge.closest('tr').classList.toggle('cancelled-row',field.value==='cancelled')};
+</script></html>
