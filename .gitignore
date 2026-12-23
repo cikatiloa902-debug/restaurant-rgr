@@ -1,1 +1,13 @@
 .env
+
+# Generated reports
+restaurant_revenue_*.csv
+
+# Local environment
+.env.local
+
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
