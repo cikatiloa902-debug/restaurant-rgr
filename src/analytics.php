@@ -27,7 +27,7 @@ function getAnalytics(
 
     $pdo = db();
 
-    $orders = $pdo->query(
+    $orders = query(
         "SELECT
             COUNT(*) AS total,
             COUNT(CASE WHEN order_status = 'new' THEN 1 END) AS new_count,
@@ -84,7 +84,7 @@ function getAnalytics(
     $stmt->execute($params);
     $dailyRevenue = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    $topFood = $pdo->query(
+    $topFood = query(
         "SELECT f.name, COUNT(*) AS total
          FROM order_item oi
          JOIN food f ON f.food_id = oi.food_id
@@ -95,7 +95,7 @@ function getAnalytics(
          LIMIT 5"
     )->fetchAll(PDO::FETCH_ASSOC);
 
-    $topDrinks = $pdo->query(
+    $topDrinks = query(
         "SELECT d.name, COUNT(*) AS total
          FROM order_item oi
          JOIN drink d ON d.drink_id = oi.drink_id
@@ -106,20 +106,20 @@ function getAnalytics(
          LIMIT 5"
     )->fetchAll(PDO::FETCH_ASSOC);
 
-    $tables = $pdo->query(
+    $tables = query(
         "SELECT table_number, COUNT(*) AS total
          FROM reservation
          GROUP BY table_number
          ORDER BY total DESC, table_number"
     )->fetchAll(PDO::FETCH_ASSOC);
 
-    $clients = (int) $pdo->query(
+    $clients = (int) query(
         "SELECT COUNT(*)
          FROM `user`
          WHERE role = 'client'"
     )->fetchColumn();
 
-    $reservations = (int) $pdo->query(
+    $reservations = (int) query(
         "SELECT COUNT(*) FROM reservation"
     )->fetchColumn();
 
